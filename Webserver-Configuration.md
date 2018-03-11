@@ -57,7 +57,7 @@ Okay! So let's start - again configuring everything is pretty simple.
 
 In `/etc/apache2/sites-available/<filename>.conf` copy the following (`<filename>` needs to be replaced, I suggest 'hawthorne'):
 
-```apache2
+```apache
 <VirtualHost *:80>
     # Change this to the server name/ip you might use
     ServerName 185.113.141.105
