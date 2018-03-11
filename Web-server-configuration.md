@@ -64,7 +64,7 @@ In `/etc/apache2/sites-available/<filename>.conf` copy the following (`<filename
     ProxyPreserveHost On
 
     ProxyPass /static/ !
-    ProxyPass /panel/ unix:/tmp/hawthorne.sock
+    ProxyPass / unix:/tmp/hawthorne.sock
     DocumentRoot /local
 
     ErrorLog ${APACHE_LOG_DIR}/error.log
