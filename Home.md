@@ -1,3 +1,1 @@
-Welcome to the bellwether wiki!
-
-I am just a dummy.
+Welcome to the hawthorne wiki!
