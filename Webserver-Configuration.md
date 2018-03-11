@@ -55,7 +55,7 @@ This is just a personal opinion, I am not a daily heavy user, so I will gladly h
 
 Okay! So let's start - again configuring everything is pretty simple.
 
-In `/etc/apache2/sites-available/<filename>.conf` copy the following (`<filename>` needs to be replaced, I suggest 'hawthorne'):
+In `/etc/apache2/sites-available/<filename>.conf` copy the following (`<filename>` needs to be replaced, I suggest `hawthorne`):
 
 ```apache
 <VirtualHost *:80>
@@ -77,4 +77,5 @@ In `/etc/apache2/sites-available/<filename>.conf` copy the following (`<filename
     </Directory>
 </VirtualHost>
 ```
+
 Sometimes there are problems with sockets. How do we solve them? Easy we do not use them. If you are using the installation tool and you are discovering a problem with unix sockets head into the `<dir>/gunicorn.conf.py` where `<dir>` is the installation dir of you and change `bind = "unix:/tmp/hawthorne.sock"` to `bind = "127.0.0.1:8000"`. Now in your apache2 configuration file you just created replace `ProxyPass /panel/ unix:/tmp/hawthorne.sock` with `ProxyPass /panel/ 127.0.0.1:8000`. After doing this execute `supervisorctl hawthorne` and `service apache2 restart`.
