@@ -11,6 +11,7 @@ upstream app_server {
 }
 
 server {
+  # ONLY IF THIS IS YOUR ONLY DEFAULT! ELSE REMOVE default_server.(!)
   listen 80 default_server;
   client_max_body_size 4G;
   
@@ -46,4 +47,34 @@ To enable the config, place the file into `/etc/nginx/sites-enabled/<filename>` 
 
 Then just run `nginx -t` to verify that the config is ok and if you do not get an error you are ready to go! Just `service nginx restart` then browse to your domain or ip and get started!
 
+**Notice**: Are you using no wildcard and the default nginx page is still showing up? Try to remove `/etc/nginx/sites-enabled/default` and restart nginx (`service nginx restart`)
+
 ## Apache2
+Let's be upfront: *I do not particularly like apache2*
+This is just a personal opinion, I am not a daily heavy user, so I will gladly help you out, but it could be that I just cannot provide the support you are maybe used to at the nginx front.
+
+Okay! So let's start - again configuring everything is pretty simple.
+
+In `/etc/apache2/sites-available/<filename>.conf` copy the following (`<filename>` needs to be replaced, I suggest 'hawthorne'):
+
+```apache2
+<VirtualHost *:80>
+    # Change this to the server name/ip you might use
+    ServerName 185.113.141.105
+    ProxyPreserveHost On
+
+    ProxyPass /static/ !
+    ProxyPass /panel/ unix:/tmp/hawthorne.sock
+    DocumentRoot /local
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+    
+    <Directory "/local">
+        Options FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+Sometimes there are problems with sockets. How do we solve them? Easy we do not use them. If you are using the installation tool and you are discovering a problem with unix sockets head into the `<dir>/gunicorn.conf.py` where `<dir>` is the installation dir of you and change `bind = "unix:/tmp/hawthorne.sock"` to `bind = "127.0.0.1:8000"`. Now in your apache2 configuration file you just created replace `ProxyPass /panel/ unix:/tmp/hawthorne.sock` with `ProxyPass /panel/ 127.0.0.1:8000`. After doing this execute `supervisorctl hawthorne` and `service apache2 restart`.
