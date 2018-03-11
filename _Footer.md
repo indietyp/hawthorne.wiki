@@ -1,0 +1,1 @@
+[Donate!](https://www.buymeacoffee.com/indietyp)
