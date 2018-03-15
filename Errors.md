@@ -36,7 +36,7 @@ Okay this should not happen at all. Did you check that you typed the correct com
 - have you actually run: `supervisorctl reread` and `supervisorctl update`
 - did you update the supervisor config file, but nothing changed? Did you forget to run `supervisorctl update`?
 
-## If there's anything I will add it. Yay.
+## If there's anything new I will add it. Yay.
 
 ## I AM ANGRY AND I HATE YOU, BECAUSE I AM IMPATIENT AND CANNOT READ!
 *This is understandable.*
