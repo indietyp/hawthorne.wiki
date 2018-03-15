@@ -24,7 +24,7 @@ This should not happen, not at all. This could be, because you used a distributi
     - something like this does not really help, but I can actually help! Do as it follows and **then** contact me.
     - `hawthorne report`
     - This is something that is super fancy and automated. You will get an identifier. When talking to me: *first: give me this identifier.* - Then we can talk.
-    - What does this ID tell you? Well quite something. Your system and distro - your past 100 lines in your log - Django and Python version.
+    - What does this ID tell me? Well quite something. Your system and distro - your past 100 lines in your log - Django and Python version.
 
 ## Toolchain
 Okay this should not happen at all. Did you check that you typed the correct command? If so send an screenshot over to me at *GitHub*, *Discord* or *E-Mail* and we will figure something out.
